@@ -25,14 +25,19 @@ button,input{font:inherit;color:inherit}
 button{cursor:pointer}
 :focus-visible{outline:3px solid #fff;outline-offset:3px}
 .num{font-variant-numeric:tabular-nums;white-space:nowrap}
-#stage{position:fixed;inset:0;height:100lvh;z-index:0;pointer-events:none;overflow:hidden}
-#stage figure{position:absolute;inset:0;margin:0;background:var(--bg);overflow:hidden}
-#stage img{width:100%;height:100%;object-fit:cover;object-position:var(--at,50% 50%);transform:translateX(var(--x,0)) scale(calc(var(--zoom,1) * var(--base,1)));will-change:transform}
-#stage figure::after{content:"";position:absolute;inset:0;background:linear-gradient(90deg,rgba(8,9,10,.93),rgba(8,9,10,.74) 34%,rgba(8,9,10,0) 66%)}
-#stage .right::after{transform:scaleX(-1)}
-#stage [data-for=top]::after{background:linear-gradient(rgba(8,9,10,.5),transparent 40%,transparent 70%,rgba(8,9,10,.6))}
-#stage [data-for=top] img{animation:light 1.8s cubic-bezier(.2,.7,.2,1) both}
-#stage .right img{--base:1.16;--x:-7%}
+/* Фото лежит внутри своего раздела и прокручивается самим браузером, без скрипта */
+.shot{position:absolute;inset:0;z-index:-1;margin:0;overflow:hidden;background:var(--bg)}
+.shot img{display:block;width:100%;height:100%;object-fit:cover;transform:translateX(var(--x,0%)) scale(var(--base,1))}
+.shot::after{content:"";position:absolute;inset:0;background:linear-gradient(var(--bg),transparent 16%,transparent 84%,var(--bg)),linear-gradient(90deg,rgba(8,9,10,.93),rgba(8,9,10,.74) 34%,rgba(8,9,10,0) 66%)}
+#brakes,#susp,#body{--base:1.16;--x:-7%}
+:is(#brakes,#susp,#body) .shot::after{background:linear-gradient(var(--bg),transparent 16%,transparent 84%,var(--bg)),linear-gradient(270deg,rgba(8,9,10,.93),rgba(8,9,10,.74) 34%,rgba(8,9,10,0) 66%)}
+#top .shot{animation:light 1.8s cubic-bezier(.2,.7,.2,1) both}
+#top .shot::after{background:linear-gradient(rgba(8,9,10,.5),transparent 40%,transparent 66%,var(--bg))}
+@supports (animation-timeline:--z){@media(min-width:901px) and (prefers-reduced-motion:no-preference){
+  .zone{view-timeline:--z}
+  .zone .shot img{animation:zoom linear both;animation-timeline:--z}
+}}
+@keyframes zoom{to{transform:translateX(var(--x,0%)) scale(calc(var(--base,1) * 1.16))}}
 @keyframes light{from{opacity:0}}
 header,section,footer{position:relative;z-index:2}
 
@@ -42,7 +47,7 @@ nav{display:flex;gap:28px}
 nav a,.tel{text-decoration:none;padding-block:10px}
 nav a:hover{text-decoration:underline;text-underline-offset:6px}
 
-.title{position:absolute;z-index:2;top:clamp(92px,13vh,150px);left:var(--pad);right:var(--pad);font-size:clamp(38px,8.1vw,150px);font-weight:800;line-height:.98}
+.title{position:absolute;z-index:3;top:clamp(92px,13vh,150px);left:var(--pad);right:var(--pad);font-size:clamp(38px,8.1vw,150px);font-weight:800;line-height:.98}
 .hero{height:100svh;min-height:620px;display:flex;align-items:flex-end;justify-content:space-between;gap:24px;padding:0 var(--pad) 40px}
 .hero p{max-width:34ch;font-size:18px;margin-bottom:20px}
 .btn{display:inline-grid;place-items:center;min-height:54px;padding:0 28px;border:0;border-radius:3px;background:var(--red);color:#fff;font-weight:650;text-decoration:none;font-size:17px}
@@ -76,8 +81,10 @@ details{border-bottom:1px solid var(--line)}
 summary{cursor:pointer;font-weight:600;font-size:19px;padding-block:20px}
 details p{padding-bottom:22px;max-width:60ch;color:#CBD3D9}
 
-.book{min-height:130vh;padding:clamp(64px,9vh,110px) var(--pad);display:flex;align-items:center}
-form{width:min(520px,100%);background:var(--panel);padding:clamp(20px,2.6vw,36px);border-radius:4px}
+.book{min-height:130vh;display:grid;align-items:center}
+.book>*{grid-area:1/1}
+.book .shot{position:sticky;top:0;height:100svh;align-self:start}
+form{width:min(520px,100% - 2*var(--pad));margin:clamp(64px,9vh,110px) var(--pad);background:var(--panel);padding:clamp(20px,2.6vw,36px);border-radius:4px}
 form h2{font-size:clamp(28px,2.6vw,38px)}
 .lines{list-style:none;margin-top:18px}
 .lines li{display:flex;align-items:center;gap:8px;border-bottom:1px solid var(--line);min-height:48px;font-size:16px}
@@ -128,19 +135,20 @@ footer dd a{text-decoration:none}
   .faq{grid-template-columns:minmax(0,1fr)}
   .how li{grid-template-columns:32px 1fr;gap:6px 12px}
   .how li p{grid-column:2}
-  #stage figure::after,#stage .right::after{background:linear-gradient(rgba(8,9,10,.35),transparent 24%,transparent 62%,var(--bg) 99%);transform:none}
-  #stage figure{bottom:auto;height:62svh}
-  #stage [data-for=top]{height:100svh}
-  #stage [data-for=top] img{position:absolute;top:34svh;height:auto;aspect-ratio:16/10;mask-image:linear-gradient(transparent,#000 18%,#000 80%,transparent)}
-  #stage [data-for=top]::after{background:none}
-  #stage .right img{--base:1;--x:0%}
+  #brakes,#susp,#body{--base:1;--x:0%}
+  .shot{bottom:auto;height:62svh}
+  .shot::after,:is(#brakes,#susp,#body) .shot::after{background:linear-gradient(var(--bg),transparent 22%,transparent 60%,var(--bg) 99%)}
+  #top .shot{height:100%}
+  #top .shot img{position:absolute;top:34svh;height:auto;aspect-ratio:16/10;mask-image:linear-gradient(transparent,#000 18%,#000 80%,transparent)}
+  #top .shot::after{background:none}
   .stick{align-items:flex-end;padding:0}
   .card{width:100%;padding:70px var(--pad) 104px;background:linear-gradient(transparent,var(--bg) 84px)}
   .card p{margin-top:10px;font-size:16px}
   .works{margin-top:12px}
   .works label{min-height:50px}
-  .book{min-height:0;padding-top:62svh;padding-inline:0}
-  form{border-radius:0;width:100%}
+  .book{min-height:0}
+  .book .shot{position:absolute;height:62svh}
+  form{border-radius:0;width:100%;margin:62svh 0 0}
   footer dl{grid-template-columns:1fr}
   .title{font-size:clamp(38px,12.4vw,96px)}
 }
@@ -155,15 +163,6 @@ footer dd a{text-decoration:none}
 </style>
 </head>
 <body>
-<div id="stage" aria-hidden="true">
-  <figure data-for="top"><img src="img/top.webp" alt="" fetchpriority="high"></figure>
-  <figure data-for="engine"><img src="img/engine.webp" alt=""></figure>
-  <figure data-for="brakes" class="right"><img src="img/brakes.webp" alt=""></figure>
-  <figure data-for="susp" class="right"><img src="img/susp.webp" alt=""></figure>
-  <figure data-for="electro"><img src="img/electro.webp" alt=""></figure>
-  <figure data-for="body" class="right"><img src="img/body.webp" alt=""></figure>
-  <figure data-for="book"><img src="img/book.webp" alt=""></figure>
-</div>
 <header>
   <a class="logo" href="#top" data-t="name"></a>
   <nav aria-label="Разделы"><a href="#prices">Цены</a><a href="#how">Как мы работаем</a><a href="#faq">Вопросы</a><a href="#contacts">Контакты</a></nav>
@@ -172,6 +171,7 @@ footer dd a{text-decoration:none}
 <h1 class="title">Знаем машину изнутри</h1>
 <main>
   <section class="hero" id="top">
+    <figure class="shot" aria-hidden="true"><picture><source media="(max-width:900px)" srcset="img/top-m.jpg"><img src="img/top.webp" alt="" fetchpriority="high"></picture></figure>
     <div><p>Прокрутите вниз: покажем, что ремонтируем и сколько это стоит.</p><a class="btn" href="#book">Записаться</a></div>
   </section>
   <section class="solid" id="prices"><h2>Все цены</h2><div class="cols" id="list"></div><p class="hint">Цены за работу, без запчастей. Точную сумму мастер назовёт после осмотра.</p></section>
@@ -190,6 +190,7 @@ footer dd a{text-decoration:none}
     <details><summary>Сколько времени займёт ремонт?</summary><p>Срок зависит от работ и наличия запчастей. Мы назовём его вместе с ценой, до начала ремонта.</p></details>
   </div></section>
   <section class="book" id="book">
+    <figure class="shot" aria-hidden="true"><picture><source media="(max-width:900px)" srcset="img/book-m.jpg"><img src="img/book.webp" alt=""></picture></figure>
     <form id="order" novalidate>
       <h2>Запись на ремонт</h2>
       <p class="empty" id="empty">Работы не выбраны. Можно записаться и без них.</p>
@@ -307,7 +308,7 @@ const workList = z => el('ul', {className: 'works'}, ...works.filter(w => w.zone
   return el('li', {}, el('label', {}, i, el('span', {textContent: w.name}), el('span', {className: 'num', textContent: 'от ' + money(w.price)})));
 }));
 S.zones.forEach(z => {
-  const s = el('section', {className: 'zone', id: z.id}, el('div', {className: 'stick'}, el('div', {className: 'card'}, el('h2', {textContent: z.name}), el('p', {textContent: z.text}), workList(z))));
+  const s = el('section', {className: 'zone', id: z.id}, el('div', {className: 'stick'}, el('figure', {className: 'shot', ariaHidden: 'true'}, el('picture', {}, el('source', {media: '(max-width:900px)', srcset: 'img/' + z.id + '-m.jpg'}), el('img', {src: 'img/' + z.id + '.webp', alt: ''}))), el('div', {className: 'card'}, el('h2', {textContent: z.name}), el('p', {textContent: z.text}), workList(z))));
   $('prices').before(s);
   $('list').append(el('div', {className: 'grp'}, el('h3', {textContent: z.name}), workList(z)));
 });
@@ -358,41 +359,8 @@ $('order').addEventListener('submit', e => {
   }
 });
 draw();
+// Готовим фотографии заранее, чтобы при прокрутке они появлялись сразу
+addEventListener('load', async () => { for (const i of document.querySelectorAll('.shot img')) await i.decode().catch(() => {}); });
 </script>
-<script>
-// Фотографии: сменяют друг друга и медленно приближаются при прокрутке
-(() => {
-  const calm = matchMedia('(prefers-reduced-motion: reduce)').matches;
-  const shots = [...document.querySelectorAll('#stage figure')].map(f => ({f, img: f.firstElementChild, e: $(f.dataset.for)}));
-  let H, spots, covered, queued = false;
-  const top = e => e.getBoundingClientRect().top + scrollY;
-  function size() {
-    H = innerHeight;
-    spots = shots.map(({e}) => [top(e), top(e) + Math.max(0, e.offsetHeight - H)]);
-    covered = top($('prices')); // дальше фото закрыто разделом с ценами
-    show();
-  }
-  function show() {
-    queued = false;
-    const y = scrollY, last = shots.length - 1;
-    const seen = shots.map((s, i) => {
-      if (i === 0) return 1;
-      if (i === last) return y >= covered ? 1 : 0;
-      return Math.min(1, Math.max(0, 1 - (spots[i][0] - y) / H)); // какая часть раздела уже на экране
-    });
-    shots.forEach((s, i) => {
-      const hidden = seen[i] === 0 || seen.slice(i + 1).includes(1);
-      s.f.style.visibility = hidden ? 'hidden' : 'visible';
-      if (hidden) return;
-      const gap = (1 - seen[i]) * H, narrow = innerWidth <= 900;
-      s.f.style.clipPath = gap && !narrow ? `inset(${gap}px 0 0)` : 'none'; // компьютер: фото открывается снизу
-      s.f.style.transform = gap && narrow ? `translateY(${gap}px)` : 'none'; // телефон: едет вместе с текстом
-      const a = spots[i][0] - H, z = spots[i][1] + H, p = Math.min(1, Math.max(0, (y - a) / (z - a)));
-      s.img.style.setProperty('--zoom', calm ? 1 : (1 + p * .16).toFixed(4));
-    });
-  }
-  addEventListener('scroll', () => { if (!queued) { queued = true; requestAnimationFrame(show); } }, {passive: true});
-  addEventListener('resize', size); new ResizeObserver(size).observe(document.body); size();
-})();
-</script></body>
+</body>
 </html>
