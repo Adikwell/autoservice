@@ -1,0 +1,398 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Автосервис: ремонт и обслуживание автомобилей</title>
+<meta name="description" content="Ремонт и обслуживание автомобилей. Выберите работы, посмотрите примерную стоимость и запишитесь.">
+<meta property="og:title" content="Автосервис: ремонт и обслуживание автомобилей">
+<meta property="og:description" content="Выберите работы, посмотрите примерную стоимость и запишитесь.">
+<meta property="og:type" content="website">
+<meta name="theme-color" content="#08090A">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Roboto+Flex:opsz,wdth,wght@8..144,100..151,400..800&display=swap" rel="stylesheet">
+<style>
+:root{--bg:#08090A;--panel:#15181B;--text:#F1F4F6;--soft:#AAB4BC;--line:#38414A;--red:#DE2A20;--pad:clamp(16px,4.4vw,72px)}
+*{box-sizing:border-box}
+html{background:var(--bg);scroll-behavior:smooth}
+body{margin:0;color:var(--text);font:400 17px/1.55 "Roboto Flex",system-ui,sans-serif;position:relative;overflow-x:clip}
+h1,h2,h3,p,ol,ul,dl,dd{margin:0;padding:0}
+h1,h2,h3{font-stretch:151%;font-weight:700;line-height:1.04;letter-spacing:-.02em;text-wrap:balance}
+h2{font-size:clamp(32px,4.4vw,60px)}
+a{color:inherit}
+button,input{font:inherit;color:inherit}
+button{cursor:pointer}
+:focus-visible{outline:3px solid #fff;outline-offset:3px}
+.num{font-variant-numeric:tabular-nums;white-space:nowrap}
+#stage{position:fixed;inset:0;height:100lvh;z-index:0;pointer-events:none;overflow:hidden}
+#stage figure{position:absolute;inset:0;margin:0;background:var(--bg);overflow:hidden}
+#stage img{width:100%;height:100%;object-fit:cover;object-position:var(--at,50% 50%);transform:translateX(var(--x,0)) scale(calc(var(--zoom,1) * var(--base,1)));will-change:transform}
+#stage figure::after{content:"";position:absolute;inset:0;background:linear-gradient(90deg,rgba(8,9,10,.93),rgba(8,9,10,.74) 34%,rgba(8,9,10,0) 66%)}
+#stage .right::after{transform:scaleX(-1)}
+#stage [data-for=top]::after{background:linear-gradient(rgba(8,9,10,.5),transparent 40%,transparent 70%,rgba(8,9,10,.6))}
+#stage [data-for=top] img{animation:light 1.8s cubic-bezier(.2,.7,.2,1) both}
+#stage .right img{--base:1.16;--x:-7%}
+@keyframes light{from{opacity:0}}
+header,section,footer{position:relative;z-index:2}
+
+header{position:absolute;inset:0 0 auto;z-index:3;display:flex;align-items:center;gap:32px;padding:20px var(--pad)}
+.logo{font-stretch:151%;font-weight:800;font-size:19px;text-decoration:none;margin-right:auto}
+nav{display:flex;gap:28px}
+nav a,.tel{text-decoration:none;padding-block:10px}
+nav a:hover{text-decoration:underline;text-underline-offset:6px}
+
+.title{position:absolute;z-index:2;top:clamp(92px,13vh,150px);left:var(--pad);right:var(--pad);font-size:clamp(38px,8.1vw,150px);font-weight:800;line-height:.98}
+.hero{height:100svh;min-height:620px;display:flex;align-items:flex-end;justify-content:space-between;gap:24px;padding:0 var(--pad) 40px}
+.hero p{max-width:34ch;font-size:18px;margin-bottom:20px}
+.btn{display:inline-grid;place-items:center;min-height:54px;padding:0 28px;border:0;border-radius:3px;background:var(--red);color:#fff;font-weight:650;text-decoration:none;font-size:17px}
+.btn:hover{background:#F0382D}
+.zone{height:200vh;pointer-events:none}
+.stick{position:sticky;top:0;height:100svh;display:flex;align-items:center;padding:0 var(--pad)}
+#brakes .stick,#susp .stick,#body .stick{justify-content:flex-end}
+.card{width:min(440px,100%);pointer-events:auto}
+.card p,.card .works .num{color:#D8DEE3}.card .works,.card .works label{border-color:rgba(255,255,255,.28)}.card p{margin-top:16px;max-width:40ch}
+.works{list-style:none;margin-top:22px;border-top:1px solid var(--line)}
+.works label{position:relative;display:flex;gap:14px;align-items:center;min-height:56px;padding:8px 0;border-bottom:1px solid var(--line);cursor:pointer}
+.works .num{margin-left:auto;color:var(--soft)}
+.works input{appearance:none;flex:none;margin:0;width:26px;height:26px;border:2px solid #87929B;border-radius:3px;display:grid;place-items:center;cursor:pointer}
+.works label:hover input{border-color:#fff}
+.works input:checked{background:var(--red);border-color:var(--red)}
+.works input:checked::after{content:"";width:6px;height:12px;border:solid #fff;border-width:0 3px 3px 0;transform:translateY(-2px) rotate(45deg)}
+
+.solid{background:var(--panel);padding:clamp(64px,9vw,128px) var(--pad)}
+.cols{columns:2;column-gap:clamp(32px,7vw,120px);margin-top:44px}
+.grp{break-inside:avoid;margin-bottom:44px}
+.grp h3{font-size:22px}
+.grp .works{margin-top:14px}
+.how{background:var(--bg)}
+.how ol{list-style:none;margin-top:44px;counter-reset:s}
+.how li{counter-increment:s;display:grid;grid-template-columns:1fr 2.2fr 3fr;gap:24px;align-items:baseline;padding-block:26px;border-top:1px solid var(--line)}
+.how li::before{content:counter(s);font-stretch:151%;font-weight:700;font-size:26px;color:var(--soft)}
+.how h3{font-size:clamp(22px,2.4vw,32px)}
+.how p{color:#CBD3D9;max-width:48ch}
+.faq{display:grid;grid-template-columns:1fr 1.4fr;gap:clamp(28px,6vw,96px)}
+details{border-bottom:1px solid var(--line)}
+summary{cursor:pointer;font-weight:600;font-size:19px;padding-block:20px}
+details p{padding-bottom:22px;max-width:60ch;color:#CBD3D9}
+
+.book{min-height:130vh;padding:clamp(64px,9vh,110px) var(--pad);display:flex;align-items:center}
+form{width:min(520px,100%);background:var(--panel);padding:clamp(20px,2.6vw,36px);border-radius:4px}
+form h2{font-size:clamp(28px,2.6vw,38px)}
+.lines{list-style:none;margin-top:18px}
+.lines li{display:flex;align-items:center;gap:8px;border-bottom:1px solid var(--line);min-height:48px;font-size:16px}
+.lines .num{margin-left:auto}
+.lines button{width:44px;height:44px;margin-right:-12px;border:0;background:none;font-size:24px;line-height:1;color:var(--soft)}
+.lines button:hover{color:#fff}
+.empty{color:var(--soft);margin-top:14px;font-size:16px}
+.total{display:flex;justify-content:space-between;align-items:baseline;padding-top:16px;font-weight:600}
+.total .num{font-stretch:130%;font-weight:700;font-size:28px}
+.hint{font-size:14px;color:var(--soft)}
+.fields{display:grid;grid-template-columns:1fr 1fr;gap:14px;margin-top:20px}
+.fields label{display:block;font-size:15px;margin-bottom:5px}
+.fields input,.fields select{width:100%;min-width:0;height:50px;padding:0 12px;border:1px solid #6E7A84;border-radius:3px;background:var(--bg);font-size:16px;color-scheme:dark}
+.fields [aria-invalid=true]{border:2px solid #FF8A80}
+.fields .wide{grid-column:1/-1}
+fieldset{border:0;margin:22px 0 0;padding:0;min-width:0}
+legend{padding:0;font-size:15px;margin-bottom:8px}
+.days{display:grid;grid-template-columns:repeat(6,1fr);gap:6px}
+.times{display:grid;grid-template-columns:repeat(5,1fr);gap:6px}
+.pick{position:relative;display:grid;place-items:center;align-content:center;min-height:46px;border:1px solid #6E7A84;border-radius:3px;background:var(--bg);cursor:pointer;line-height:1.2;text-align:center}
+.days .pick{min-height:68px}
+.pick small{font-size:13px;color:var(--soft)}
+.pick input{position:absolute;inset:0;opacity:0;margin:0;cursor:pointer}
+.pick:hover{border-color:#fff}
+.pick:has(:checked){background:#F1F4F6;color:#111417;border-color:#F1F4F6;font-weight:650}
+.pick:has(:checked) small{color:#3C464E}
+.pick:has(:focus-visible){outline:3px solid #fff;outline-offset:2px}
+.err{color:#FF9D94;font-size:14px}
+form .btn{width:100%;margin-top:20px}
+.done{margin-top:16px;padding:14px;background:var(--bg);font-size:15px}
+.done textarea{width:100%;height:150px;margin-top:10px;font:inherit;color:inherit;background:var(--panel);border:1px solid var(--line);padding:10px}
+
+footer{background:var(--panel);padding:clamp(48px,6vw,88px) var(--pad) 110px}
+footer dl{display:grid;grid-template-columns:repeat(3,auto);justify-content:space-between;gap:32px}
+footer dt{color:var(--soft);font-size:15px}
+footer dd{font-stretch:130%;font-weight:650;font-size:clamp(20px,2vw,28px)}
+footer dd a{text-decoration:none}
+.legal{margin-top:56px;font-size:13px;color:var(--soft)}
+
+#bar{position:fixed;z-index:5;right:var(--pad);bottom:20px;display:flex;align-items:center;gap:20px;background:#F1F4F6;color:#111417;border-radius:4px;padding:8px 8px 8px 20px;transition:transform .25s,visibility .25s}
+#bar.off{transform:translateY(100px);visibility:hidden}
+#bar .btn{min-height:46px;padding-inline:20px}
+#bar :focus-visible,#bar:focus-visible{outline-color:#111417}
+
+@media(max-width:900px){
+  nav{display:none}
+  .cols{columns:1}
+  .faq{grid-template-columns:minmax(0,1fr)}
+  .how li{grid-template-columns:32px 1fr;gap:6px 12px}
+  .how li p{grid-column:2}
+  #stage figure::after,#stage .right::after{background:linear-gradient(rgba(8,9,10,.35),transparent 24%,transparent 62%,var(--bg) 99%);transform:none}
+  #stage figure{bottom:auto;height:62svh}
+  #stage [data-for=top]{height:100svh}
+  #stage [data-for=top] img{position:absolute;top:34svh;height:auto;aspect-ratio:16/10;mask-image:linear-gradient(transparent,#000 18%,#000 80%,transparent)}
+  #stage [data-for=top]::after{background:none}
+  #stage .right img{--base:1;--x:0%}
+  .stick{align-items:flex-end;padding:0}
+  .card{width:100%;padding:70px var(--pad) 104px;background:linear-gradient(transparent,var(--bg) 84px)}
+  .card p{margin-top:10px;font-size:16px}
+  .works{margin-top:12px}
+  .works label{min-height:50px}
+  .book{min-height:0;padding-top:62svh;padding-inline:0}
+  form{border-radius:0;width:100%}
+  footer dl{grid-template-columns:1fr}
+  .title{font-size:clamp(38px,12.4vw,96px)}
+}
+@media(max-width:520px){
+  .hero{padding-bottom:28px}
+  .days{grid-template-columns:repeat(4,1fr)}
+  .times{grid-template-columns:repeat(4,1fr)}
+  #bar{left:var(--pad)}
+  #bar .btn{margin-left:auto}
+}
+@media(prefers-reduced-motion:reduce){html{scroll-behavior:auto}*{transition:none!important}}
+</style>
+</head>
+<body>
+<div id="stage" aria-hidden="true">
+  <figure data-for="top"><img src="img/top.webp" alt="" fetchpriority="high"></figure>
+  <figure data-for="engine"><img src="img/engine.webp" alt=""></figure>
+  <figure data-for="brakes" class="right"><img src="img/brakes.webp" alt=""></figure>
+  <figure data-for="susp" class="right"><img src="img/susp.webp" alt=""></figure>
+  <figure data-for="electro"><img src="img/electro.webp" alt=""></figure>
+  <figure data-for="body" class="right"><img src="img/body.webp" alt=""></figure>
+  <figure data-for="book"><img src="img/book.webp" alt=""></figure>
+</div>
+<header>
+  <a class="logo" href="#top" data-t="name"></a>
+  <nav aria-label="Разделы"><a href="#prices">Цены</a><a href="#how">Как мы работаем</a><a href="#faq">Вопросы</a><a href="#contacts">Контакты</a></nav>
+  <a class="tel num" data-tel></a>
+</header>
+<h1 class="title">Знаем машину изнутри</h1>
+<main>
+  <section class="hero" id="top">
+    <div><p>Прокрутите вниз: покажем, что ремонтируем и сколько это стоит.</p><a class="btn" href="#book">Записаться</a></div>
+  </section>
+  <section class="solid" id="prices"><h2>Все цены</h2><div class="cols" id="list"></div><p class="hint">Цены за работу, без запчастей. Точную сумму мастер назовёт после осмотра.</p></section>
+  <section class="solid how" id="how"><h2>Как проходит ремонт</h2>
+    <ol>
+      <li><h3>Заявка</h3><p>Вы оставляете заявку или звоните. Мы подтверждаем день и время.</p></li>
+      <li><h3>Осмотр</h3><p>Мастер проверяет машину и показывает, что нужно менять.</p></li>
+      <li><h3>Согласование</h3><p>Называем сумму с запчастями. Начинаем только после вашего согласия.</p></li>
+      <li><h3>Выдача</h3><p>Вы проверяете результат, оплачиваете работу и забираете машину.</p></li>
+    </ol>
+  </section>
+  <section class="solid faq" id="faq"><h2>Частые вопросы</h2><div>
+    <details open><summary>Почему в ценах стоит «от»?</summary><p>Стоимость зависит от модели и состояния машины. После осмотра мастер назовёт точную сумму.</p></details>
+    <details><summary>Можно приехать со своими запчастями?</summary><p>Да. Напишите об этом заранее, чтобы мы проверили, подходят ли они к вашей машине.</p></details>
+    <details><summary>Что делать, если я не знаю причину поломки?</summary><p>Выберите компьютерную диагностику или осмотр ходовой части. По результату мастер предложит список работ.</p></details>
+    <details><summary>Сколько времени займёт ремонт?</summary><p>Срок зависит от работ и наличия запчастей. Мы назовём его вместе с ценой, до начала ремонта.</p></details>
+  </div></section>
+  <section class="book" id="book">
+    <form id="order" novalidate>
+      <h2>Запись на ремонт</h2>
+      <p class="empty" id="empty">Работы не выбраны. Можно записаться и без них.</p>
+      <ul class="lines" id="lines"></ul>
+      <div class="total"><span>Работы, от</span><span class="num" id="total"></span></div>
+      <p class="hint">Без запчастей.</p>
+      <div class="fields">
+        <div><label for="fn">Имя</label><input id="fn" autocomplete="given-name" required aria-describedby="fn-e"><div class="err" id="fn-e"></div></div>
+        <div><label for="fp">Телефон</label><input id="fp" type="tel" autocomplete="tel" required aria-describedby="fp-e"><div class="err" id="fp-e"></div></div>
+        <div><label for="fb">Марка</label><select id="fb" required aria-describedby="fb-e"><option value="">Выберите марку</option></select><div class="err" id="fb-e"></div></div>
+        <div><label for="fy">Год выпуска</label><select id="fy" required aria-describedby="fy-e"><option value="">Выберите год</option></select><div class="err" id="fy-e"></div></div>
+        <div class="wide" id="otherBox" hidden><label for="fo">Какая марка?</label><input id="fo" aria-describedby="fo-e"><div class="err" id="fo-e"></div></div>
+        <div class="wide"><label for="fm">Модель (необязательно)</label><input id="fm"></div>
+      </div>
+      <fieldset><legend>День записи</legend><div class="days" id="days"></div></fieldset>
+      <fieldset id="timeBox" hidden><legend>Свободное время</legend><div class="times" id="times"></div></fieldset>
+      <div class="err" id="slot-e" role="alert"></div>
+      <button class="btn" id="send">Отправить заявку</button>
+      <div class="done" id="done" role="status" hidden></div>
+    </form>
+  </section>
+</main>
+<footer id="contacts">
+  <dl>
+    <div><dt>Телефон</dt><dd><a class="num" data-tel></a></dd></div>
+    <div><dt>Адрес</dt><dd data-t="address"></dd><a id="map" target="_blank" rel="noopener" hidden>Открыть на карте</a></div>
+    <div><dt>Часы работы</dt><dd data-t="hours"></dd></div>
+  </dl>
+  <p class="legal">© <span id="year"></span> <span data-t="name"></span>. Фотографии: <a href="https://unsplash.com/">Unsplash</a>.</p>
+</footer>
+<div id="bar" class="off"><span id="barText" aria-live="polite"></span><a class="btn" href="#book">Записаться</a></div>
+
+<script>
+// ===== ДАННЫЕ САЙТА: меняйте текст внутри кавычек =====
+window.SITE = {
+  name: "Автосервис",
+  phone: "+998 00 000-00-00",
+  telegram: "", // имя без @, например "my_service". Сюда приходят заявки.
+  address: "Укажите адрес",
+  mapUrl: "", // ссылка на карту
+  hours: "Пн–Сб, 9:00–19:00",
+  currency: "сум",
+  // Расписание записи. Клиент видит только свободные окна.
+  booking: {
+    days: 12,                    // сколько рабочих дней показывать
+    workDays: [1, 2, 3, 4, 5, 6], // 1 = понедельник, 7 = воскресенье
+    from: "9:00", to: "19:00",   // первая запись и закрытие
+    step: 60,                    // длина одного окна в минутах
+    breaks: ["13:00"],           // обед
+    notice: 2,                   // за сколько часов до приезда закрывать запись
+    closed: ["2027-01-01"],      // выходные и праздники: год-месяц-день
+    busy: []                     // занятые окна, например ["2026-12-30 10:00", "2026-12-30 15:00"]
+  },
+  popular: ["Chevrolet", "Daewoo", "Ravon", "Kia", "Hyundai", "Toyota", "BYD", "Lada"],
+  brands: ["Abarth","Acura","Aito","Alfa Romeo","Alpine","Aston Martin","Audi","BAIC","Bentley","Bestune","BMW","Brilliance","Bugatti","Buick","BYD","Cadillac","Changan","Chery","Chevrolet","Chrysler","Citroën","Cupra","Dacia","Daewoo","Daihatsu","Datsun","Denza","DFSK","Dodge","Dongfeng","DS","Exeed","FAW","Ferrari","Fiat","Ford","Forthing","Foton","GAC","Geely","Genesis","GMC","Great Wall","Haval","Honda","Hongqi","Hummer","Hyundai","Infiniti","Isuzu","Iveco","JAC","Jaecoo","Jaguar","Jeep","Jetour","Jetta","Kaiyi","Kia","Lada","Lamborghini","Lancia","Land Rover","Leapmotor","Lexus","Li Auto","Lifan","Lincoln","Livan","Lotus","Lucid","Lynk & Co","Maserati","Maybach","Mazda","McLaren","Mercedes-Benz","MG","Mini","Mitsubishi","Neta","Nio","Nissan","Omoda","Opel","Peugeot","Polestar","Pontiac","Porsche","RAM","Ravon","Renault","Rivian","Rolls-Royce","Rover","Saab","Seat","Seres","Skoda","Skywell","Smart","SsangYong / KGM","Subaru","Suzuki","Tank","Tesla","Toyota","Volkswagen","Volvo","Voyah","Wuling","Xiaomi","Xpeng","Zeekr","Zotye","ГАЗ","ЗАЗ","Иж","Москвич","УАЗ"],
+  // Цены примерные. Замените на свои.
+  zones: [
+    { id: "engine", name: "Двигатель и ТО", text: "Начинаем с диагностики, чтобы менять только то, что действительно износилось.", works: [
+      ["Компьютерная диагностика", 120000], ["Замена масла и фильтра", 100000], ["Замена свечей", 100000], ["Замена ремня ГРМ", 600000] ] },
+    { id: "brakes", name: "Тормоза", text: "Скрип, вибрация или длинный ход педали означают, что тормоза пора проверить.", works: [
+      ["Замена передних колодок", 120000], ["Замена тормозных дисков", 250000], ["Замена тормозной жидкости", 120000] ] },
+    { id: "susp", name: "Ходовая часть", text: "Поднимаем машину и проверяем всё, что стучит и уводит в сторону.", works: [
+      ["Осмотр ходовой части", 80000], ["Замена амортизатора", 200000], ["Развал-схождение", 180000] ] },
+    { id: "electro", name: "Электрика", text: "Ищем причину, по которой не горит свет, садится аккумулятор или не холодит кондиционер.", works: [
+      ["Проверка аккумулятора и генератора", 60000], ["Поиск неисправности в проводке", 200000], ["Заправка кондиционера", 250000] ] },
+    { id: "body", name: "Кузов и салон", text: "Убираем вмятины и царапины, возвращаем блеск краске и фарам.", works: [
+      ["Полировка фар", 150000], ["Удаление вмятины без покраски", 300000], ["Покраска одной детали", 700000] ] }
+  ]
+};
+</script>
+<script>
+const S = window.SITE, $ = id => document.getElementById(id);
+const works = S.zones.flatMap(z => z.works.map(([name, price], i) => ({name, price, id: z.id + i, zone: z.id})));
+const picked = new Set();
+const money = n => n.toLocaleString('ru-RU') + '\u00A0' + S.currency;
+const el = (tag, props = {}, ...kids) => { const e = Object.assign(document.createElement(tag), props); e.append(...kids); return e; };
+document.querySelectorAll('[data-t]').forEach(e => e.textContent = S[e.dataset.t]);
+document.querySelectorAll('[data-tel]').forEach(e => { e.textContent = S.phone; e.href = 'tel:' + S.phone.replace(/[^+\d]/g, ''); });
+if (S.mapUrl) { $('map').href = S.mapUrl; $('map').hidden = false; }
+const now = new Date();
+$('year').textContent = now.getFullYear();
+const opt = v => el('option', {value: v, textContent: v}), OTHER = 'Другая марка';
+$('fb').append(el('optgroup', {label: 'Популярные'}, ...S.popular.map(opt)), el('optgroup', {label: 'Все марки'}, ...S.brands.filter(b => !S.popular.includes(b)).map(opt)), opt(OTHER));
+for (let y = now.getFullYear(); y >= 1970; y--) $('fy').append(opt(String(y)));
+$('fb').addEventListener('change', () => { $('otherBox').hidden = $('fb').value !== OTHER; });
+
+// Свободные окна считаются из расписания booking
+const B = S.booking, mins = t => { const [h, m] = t.split(':').map(Number); return h * 60 + m; }, two = n => String(n).padStart(2, '0');
+const clock = m => Math.floor(m / 60) + ':' + two(m % 60);
+const norm = s => { const [d, t] = s.trim().split(/\s+/); return d + ' ' + mins(t); };
+function freeSlots(d) {
+  const iso = `${d.getFullYear()}-${two(d.getMonth() + 1)}-${two(d.getDate())}`;
+  if (!B.workDays.includes(d.getDay() || 7) || B.closed.includes(iso)) return null;
+  const busy = new Set(B.busy.map(norm)), breaks = B.breaks.map(mins), out = [], limit = Date.now() + B.notice * 36e5;
+  for (let m = mins(B.from); m + B.step <= mins(B.to); m += B.step) {
+    if (breaks.includes(m) || busy.has(iso + ' ' + m)) continue;
+    if (new Date(d.getFullYear(), d.getMonth(), d.getDate(), 0, m) > limit) out.push(m);
+  }
+  return {iso, d, slots: out};
+}
+const pick = (name, value, on, ...kids) => el('label', {className: 'pick'}, el('input', {type: 'radio', name, value, onchange: on}), ...kids);
+const openDays = [], slot = {day: null, time: null};
+for (let i = 0; i < 90 && openDays.length < B.days; i++) { const f = freeSlots(new Date(now.getFullYear(), now.getMonth(), now.getDate() + i)); if (f && f.slots.length) openDays.push(f); }
+const fmt = (d, o) => d.toLocaleDateString('ru-RU', o);
+$('days').append(...openDays.map(f => pick('day', f.iso, () => showTimes(f), el('small', {textContent: fmt(f.d, {weekday: 'short'})}), el('span', {textContent: f.d.getDate()}), el('small', {textContent: fmt(f.d, {month: 'short'}).replace('.', '')}))));
+function showTimes(f) {
+  slot.day = f; slot.time = null; $('timeBox').hidden = false; $('slot-e').textContent = '';
+  $('times').replaceChildren(...f.slots.map(m => pick('time', clock(m), () => { slot.time = m; $('slot-e').textContent = ''; }, el('span', {className: 'num', textContent: clock(m)}))));
+}
+if (!openDays.length) $('days').replaceWith(el('p', {className: 'hint', textContent: 'Свободных окон пока нет. Позвоните нам: ' + S.phone}));
+if (S.telegram) $('send').textContent = 'Отправить в Telegram';
+const toggle = id => { picked.has(id) ? picked.delete(id) : picked.add(id); draw(); };
+const workList = z => el('ul', {className: 'works'}, ...works.filter(w => w.zone === z.id).map(w => {
+  const i = el('input', {type: 'checkbox', onchange: () => toggle(w.id)}); i.dataset.c = w.id;
+  return el('li', {}, el('label', {}, i, el('span', {textContent: w.name}), el('span', {className: 'num', textContent: 'от ' + money(w.price)})));
+}));
+S.zones.forEach(z => {
+  const s = el('section', {className: 'zone', id: z.id}, el('div', {className: 'stick'}, el('div', {className: 'card'}, el('h2', {textContent: z.name}), el('p', {textContent: z.text}), workList(z))));
+  $('prices').before(s);
+  $('list').append(el('div', {className: 'grp'}, el('h3', {textContent: z.name}), workList(z)));
+});
+const plural = n => n % 10 === 1 && n % 100 !== 11 ? 'работа' : [2,3,4].includes(n % 10) && ![12,13,14].includes(n % 100) ? 'работы' : 'работ';
+let bookVisible = false, heroVisible = true;
+function draw() {
+  const list = works.filter(w => picked.has(w.id)), sum = money(list.reduce((s, w) => s + w.price, 0));
+  $('empty').hidden = list.length > 0;
+  $('lines').replaceChildren(...list.map(w => {
+    const x = el('button', {type: 'button', textContent: '×', onclick: () => toggle(w.id)}); x.setAttribute('aria-label', 'Убрать: ' + w.name);
+    return el('li', {}, el('span', {textContent: w.name}), el('span', {className: 'num', textContent: money(w.price)}), x);
+  }));
+  $('total').textContent = sum;
+  $('barText').textContent = list.length ? `${list.length} ${plural(list.length)}, от ${sum}` : '';
+  $('bar').classList.toggle('off', !list.length || bookVisible || heroVisible);
+  document.querySelectorAll('[data-c]').forEach(i => i.checked = picked.has(i.dataset.c));
+}
+new IntersectionObserver(e => { heroVisible = e[0].intersectionRatio > .3; draw(); }, {threshold: [0, .3, .31]}).observe($('top'));
+new IntersectionObserver(e => { bookVisible = e[0].isIntersecting; draw(); }).observe($('order'));
+function check(id, ok, msg) { $(id).setAttribute('aria-invalid', !ok); $(id + '-e').textContent = ok ? '' : msg; return ok; }
+$('order').addEventListener('submit', e => {
+  e.preventDefault();
+  const a = check('fn', !!$('fn').value.trim(), 'Напишите имя');
+  const b = check('fp', $('fp').value.replace(/\D/g, '').length >= 9, 'Укажите номер полностью');
+  const other = $('fb').value === OTHER;
+  const c = check('fb', !!$('fb').value, 'Выберите марку');
+  const o = check('fo', !other || !!$('fo').value.trim(), 'Напишите марку');
+  const y = check('fy', !!$('fy').value, 'Выберите год');
+  const bad = !a ? 'fn' : !b ? 'fp' : !c ? 'fb' : !y ? 'fy' : !o ? 'fo' : null;
+  const noSlot = openDays.length > 0 && (!slot.day || slot.time === null);
+  $('slot-e').textContent = noSlot ? (slot.day ? 'Выберите время' : 'Выберите день и время') : '';
+  if (bad) { $(bad).focus(); return; }
+  if (noSlot) { $(slot.day ? 'times' : 'days').querySelector('input').focus(); return; }
+  if (slot.day && !freeSlots(slot.day.d).slots.includes(slot.time)) { $('slot-e').textContent = 'Это время уже недоступно. Выберите другое.'; return; }
+  const list = works.filter(w => picked.has(w.id));
+  const text = ['Заявка на ремонт', 'Имя: ' + $('fn').value.trim(), 'Телефон: ' + $('fp').value.trim(),
+    'Машина: ' + [other ? $('fo').value.trim() : $('fb').value, $('fm').value.trim(), $('fy').value].filter(Boolean).join(', '),
+    slot.day && 'Запись: ' + fmt(slot.day.d, {weekday: 'long', day: 'numeric', month: 'long'}) + ', ' + clock(slot.time),
+    list.length ? 'Работы:\n' + list.map(w => '– ' + w.name).join('\n') + '\nИтого от ' + $('total').textContent : 'Работы не выбраны'].filter(Boolean).join('\n');
+  const box = $('done'); box.hidden = false;
+  if (S.telegram) {
+    const url = 'https://t.me/' + S.telegram + '?text=' + encodeURIComponent(text);
+    window.open(url, '_blank', 'noopener');
+    box.replaceChildren('Осталось нажать «Отправить» в Telegram. Если он не открылся, ', el('a', {href: url, target: '_blank', rel: 'noopener', textContent: 'откройте чат по ссылке'}), '.');
+  } else {
+    const t = el('textarea', {readOnly: true, value: text}); t.setAttribute('aria-label', 'Текст заявки');
+    box.replaceChildren('Онлайн-отправка ещё не подключена. Позвоните нам: ' + S.phone + '. Текст заявки:', t);
+  }
+});
+draw();
+</script>
+<script>
+// Фотографии: сменяют друг друга и медленно приближаются при прокрутке
+(() => {
+  const calm = matchMedia('(prefers-reduced-motion: reduce)').matches;
+  const shots = [...document.querySelectorAll('#stage figure')].map(f => ({f, img: f.firstElementChild, e: $(f.dataset.for)}));
+  let H, spots, covered, queued = false;
+  const top = e => e.getBoundingClientRect().top + scrollY;
+  function size() {
+    H = innerHeight;
+    spots = shots.map(({e}) => [top(e), top(e) + Math.max(0, e.offsetHeight - H)]);
+    covered = top($('prices')); // дальше фото закрыто разделом с ценами
+    show();
+  }
+  function show() {
+    queued = false;
+    const y = scrollY, last = shots.length - 1;
+    const seen = shots.map((s, i) => {
+      if (i === 0) return 1;
+      if (i === last) return y >= covered ? 1 : 0;
+      return Math.min(1, Math.max(0, 1 - (spots[i][0] - y) / H)); // какая часть раздела уже на экране
+    });
+    shots.forEach((s, i) => {
+      const hidden = seen[i] === 0 || seen.slice(i + 1).includes(1);
+      s.f.style.visibility = hidden ? 'hidden' : 'visible';
+      if (hidden) return;
+      const gap = (1 - seen[i]) * H, narrow = innerWidth <= 900;
+      s.f.style.clipPath = gap && !narrow ? `inset(${gap}px 0 0)` : 'none'; // компьютер: фото открывается снизу
+      s.f.style.transform = gap && narrow ? `translateY(${gap}px)` : 'none'; // телефон: едет вместе с текстом
+      const a = spots[i][0] - H, z = spots[i][1] + H, p = Math.min(1, Math.max(0, (y - a) / (z - a)));
+      s.img.style.setProperty('--zoom', calm ? 1 : (1 + p * .16).toFixed(4));
+    });
+  }
+  addEventListener('scroll', () => { if (!queued) { queued = true; requestAnimationFrame(show); } }, {passive: true});
+  addEventListener('resize', size); new ResizeObserver(size).observe(document.body); size();
+})();
+</script></body>
+</html>
